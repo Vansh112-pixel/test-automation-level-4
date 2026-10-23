@@ -31,7 +31,7 @@ AI do the research that you previously did by hand. Before any of that, we need 
 working cockpit and a shared vocabulary.
 
 ### Immersion
-Follow `PREWORK.md`: Python 3.11/3.12, venv, `pip install -r requirements.txt`,
+Follow `PREWORK.md`: a Python 3.12 venv via uv, `uv pip install -r requirements.txt -e .`,
 three API keys in `.env`. Then prove the offline parts work:
 ```bash
 pytest src/openradix_agents/test_parsing_unit.py -q

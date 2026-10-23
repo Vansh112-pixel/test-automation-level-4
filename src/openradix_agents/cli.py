@@ -33,8 +33,15 @@ STEPS = ["research", "consolidation", "skills", "hiring", "test"]
 
 def _run(company: str, provider_names: tuple, only: str | None) -> None:
     per_provider = None
-    if only in (None, "research", "consolidation"):
+    if only in (None, "research"):
         per_provider = research_agent.run_research(company, provider_names)
+    if only == "consolidation":
+        # Reuse the saved research instead of paying for it again.
+        per_provider = research_agent.load_research(company, provider_names)
+        if not per_provider:
+            raise SystemExit(
+                f"No saved research in outputs/{company}/. Run this first:\n"
+                f'  python -m openradix_agents run --company "{company}" --only research')
     if only in (None, "consolidation"):
         consolidation_agent.run_consolidation(company, per_provider or {})
     if only in (None, "skills"):
